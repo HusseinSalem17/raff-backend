@@ -4012,7 +4012,7 @@ function get_near_partners($latitude, $longitude, $distance, $is_array = false)
     $point = ($latitude > -90 && $latitude < 90) ? "POINT($latitude" : "POINT($latitude > 90";
     $point .= ($longitude > -180 && $longitude < 180) ? " $longitude)" : " $longitude > 180)";
     $builder = $db->table('users u');
-    $partners = $builder->Select("u.latitude,u.longitude,u.id,st_distance_sphere(POINT($longitude, $latitude), POINT(`longitude`, `latitude` ))/1000  as distance")
+    $partners = $builder->Select("u.latitude,u.longitude,u.id,(6371 * 2 * ASIN(SQRT(POWER(SIN(RADIANS(u.latitude - $latitude) / 2), 2) + COS(RADIANS($latitude)) * COS(RADIANS(u.latitude)) * POWER(SIN(RADIANS(u.longitude - $longitude) / 2), 2)))) as distance")
         ->join('users_groups ug', 'ug.user_id=u.id')
         ->where('ug.group_id', '3')
         // ->where('ABS((u.latitude)) > 180  or  ABS((u.longitude)) > 90')
@@ -9546,7 +9546,7 @@ function send_notification_to_related_providers($category_id, $custom_job_reques
         u.username as partner_name, u.balance, u.longitude, u.latitude, 
         u.payable_commision,
         ps.id as partner_subscription_id, ps.status, ps.max_order_limit,
-        st_distance_sphere(POINT('$longitude','$latitude'), POINT(u.longitude, u.latitude))/1000 as distance
+        (6371 * 2 * ASIN(SQRT(POWER(SIN(RADIANS(u.latitude - $latitude) / 2), 2) + COS(RADIANS($latitude)) * COS(RADIANS(u.latitude)) * POWER(SIN(RADIANS(u.longitude - $longitude) / 2), 2)))) as distance
     ")
             ->join('users u', 'pd.partner_id = u.id')
             ->join('partner_subscriptions ps', 'ps.partner_id = pd.partner_id', 'left')
@@ -9585,7 +9585,7 @@ function send_notification_to_related_providers($category_id, $custom_job_reques
         u.username as partner_name, u.balance, u.longitude, u.latitude, 
         u.payable_commision,
         ps.id as partner_subscription_id, ps.status, ps.max_order_limit,
-        st_distance_sphere(POINT('$longitude','$latitude'), POINT(u.longitude, u.latitude))/1000 as distance
+        (6371 * 2 * ASIN(SQRT(POWER(SIN(RADIANS(u.latitude - $latitude) / 2), 2) + COS(RADIANS($latitude)) * COS(RADIANS(u.latitude)) * POWER(SIN(RADIANS(u.longitude - $longitude) / 2), 2)))) as distance
     ")
             ->join('users u', 'pd.partner_id = u.id')
             ->join('partner_subscriptions ps', 'ps.partner_id = pd.partner_id', 'left')
