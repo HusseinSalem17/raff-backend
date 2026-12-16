@@ -217,7 +217,8 @@ class TechMarket extends BaseController
     {
         try {
             return redirect()->to(site_url($action() ?? $fallback))->withCookies()->setStatusCode(303);
-        } catch (DomainException $exception) {
+        } catch (\Throwable $exception) {
+            @file_put_contents(FCPATH . 'public/debug_tech.log', date('c') . ' ' . get_class($exception) . ': ' . $exception->getMessage() . "\n", FILE_APPEND);
             session()->setFlashdata('tech_error', $exception->getMessage());
             return redirect()->to(site_url($fallback))->withCookies()->setStatusCode(303);
         }
