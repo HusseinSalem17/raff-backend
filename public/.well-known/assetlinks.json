@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.ctrl.raff",
+    "sha256_cert_fingerprints": [
+      "F9:05:AB:DC:2A:64:29:84:72:B4:BD:87:AB:55:2E:D6:C1:29:94:10:DA:D6:D4:AB:8A:98:DD:F5:71:78:EA:5A"
+    ]
+  }
+}]

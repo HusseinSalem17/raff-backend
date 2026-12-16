@@ -1,0 +1,62 @@
+:root { --baytly-teal: #087f75; --baytly-ink: #183e3a; --baytly-cream: #f7f5ef; }
+body { background: var(--baytly-cream); color: var(--baytly-ink); }
+h1,h2,h3,h4,h5 { color: var(--baytly-ink); letter-spacing: -.035em; font-weight: 700; }
+.btn, button, input, select, textarea { border-radius: 14px !important; }
+.btn-primary, .bg-primary { background-color: var(--baytly-teal) !important; border-color: var(--baytly-teal) !important; }
+.text-primary, a:hover { color: var(--baytly-teal) !important; }
+.card { border: 1px solid #183e3a12; border-radius: 24px; box-shadow: 0 12px 36px #183e3a09; overflow: hidden; }
+header { background: #fffdf8 !important; border-bottom: 1px solid #183e3a10; }
+header .logo img { max-height: 58px; width: auto; }
+section { padding-top: 64px; padding-bottom: 64px; }
+.form-control { background: #fffdf8; border: 1px solid #183e3a26; padding: 14px 18px; }
+.form-control:focus { border-color: #087f75; box-shadow: 0 0 0 4px #087f7514; }
+footer { background: #183e3a !important; color: #f7f5ef; }
+.baytly-auth { background: radial-gradient(ellipse at top left, #d8eae4, transparent 60%), #f7f5ef; }
+.baytly-auth .login-wrapper { background: none !important; min-height: 78vh; display: grid; place-items: center; padding: 48px 20px; }
+.baytly-auth section, .baytly-auth .container-fluid { padding: 0 !important; margin: 0; width: 100%; }
+.baytly-auth .row.d-flex { justify-content: center !important; margin: 0; }
+.baytly-auth .row.d-flex > div { width: 100% !important; max-width: 460px; padding: 0; margin: 0 !important; }
+.baytly-auth .card { padding: 36px !important; border-radius: 28px !important; box-shadow: 0 24px 80px #183e3a12; }
+.baytly-auth-logo { width: 100%; margin: 0 auto 32px !important; display: flex; justify-content: center; }
+.baytly-auth-logo img { width: 190px !important; height: 64px; object-fit: contain; padding: 0; display: block; }
+.baytly-auth .card-body::before { content: 'Welcome back'; display: block; font-size: 28px; font-weight: 700; letter-spacing: -.04em; margin-bottom: 24px; color: #183e3a; }
+.baytly-auth label { font-size: 14px; font-weight: 600; color: #304f49; }
+.baytly-auth [data-aos] { opacity: 1 !important; transform: none !important; }
+.baytly-auth .card { background: #fffdf9 !important; }
+.baytly-auth .form-group { margin-bottom: 22px !important; }
+.baytly-auth input.form-control, .baytly-auth select.form-control { height: 54px !important; min-height: 54px; line-height: 24px; font-size: 15px; background: #fcfcf9 !important; }
+.baytly-auth .input-group { flex-wrap: nowrap; align-items: stretch; border: 1px solid #cbd5d0; border-radius: 14px; overflow: hidden; }
+.baytly-auth .input-group .form-control, .baytly-auth .input-group-text { border: 0 !important; border-radius: 0 !important; box-shadow: none; }
+.baytly-auth .input-group-text { height: 54px; padding: 0 18px; display: flex; align-items: center; background: #fcfcf9 !important; }
+.baytly-auth .phone-input-group { gap: 10px; }
+.baytly-auth #identityInputDiv { flex: 1; min-width: 0; }
+.baytly-auth #identity { width: 100%; }
+/* Grouped authentication fields have one border and one focus ring, on the group. */
+.auth .phone-input-group,
+.auth .input-group:has(.toggle-password) {
+  border: 1px solid #cbd5d0 !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  background: #fcfcf9;
+  gap: 0;
+  box-shadow: none !important;
+}
+.auth .phone-input-group:focus-within,
+.auth .input-group:has(.toggle-password):focus-within {
+  border-color: #087f75 !important;
+  box-shadow: 0 0 0 3px #087f7518 !important;
+}
+.auth .phone-input-group input,
+.auth .phone-input-group select,
+.auth .input-group:has(.toggle-password) input,
+.auth .input-group:has(.toggle-password) .input-group-text {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.auth .phone-input-group .country_code:not(.hidden) {
+  border-inline-end: 1px solid #dce3df;
+}
+.baytly-auth .btn { min-height: 52px; font-weight: 600; letter-spacing: .01em; }
+@media(max-width:576px) { .baytly-auth .card { padding: 28px 22px !important; } .baytly-auth .login-wrapper { padding: 28px 16px; } }
